@@ -1,0 +1,13 @@
+# Dependencies (this project has none, but keep the repo clean)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local exports and logs
+*.log
+aged-care-roster-export-*.json

@@ -1,0 +1,1 @@
+{"description":"Dependency-free aged care management web app: residents, staff, weekly rosters with overlap detection, care notes and incident log. Fictional sample data, localStorage persistence.","engines":{"node":">=18"},"name":"aged-care-roster","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"1.0.0"}

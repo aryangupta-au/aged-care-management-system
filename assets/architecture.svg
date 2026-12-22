@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0f766e"/>
+    </marker>
+    <style>
+      .t { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .title { font-size: 26px; font-weight: 800; fill: #115e59; }
+      .box-title { font-size: 18px; font-weight: 800; fill: #115e59; }
+      .box-text { font-size: 14.5px; fill: #4b5563; }
+      .label { font-size: 13px; font-weight: 700; fill: #0f766e; }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#f6f7f5"/>
+  <text x="60" y="58" class="t title">Architecture — Aged Care Roster</text>
+  <text x="60" y="86" class="t box-text">One mutable state object, pure render functions, and a pure logic layer shared by the browser and the Node test suite.</text>
+
+  <!-- Browser frame -->
+  <rect x="60" y="116" width="1080" height="420" rx="18" fill="#ffffff" stroke="#d7e3de" stroke-width="2"/>
+  <rect x="60" y="116" width="1080" height="44" rx="18" fill="#0f766e"/>
+  <rect x="60" y="142" width="1080" height="18" fill="#0f766e"/>
+  <circle cx="92" cy="138" r="7" fill="#ffffff" opacity="0.85"/>
+  <circle cx="116" cy="138" r="7" fill="#ffffff" opacity="0.6"/>
+  <circle cx="140" cy="138" r="7" fill="#ffffff" opacity="0.4"/>
+  <text x="168" y="144" class="t" font-size="15" font-weight="700" fill="#ffffff">Browser — index.html + css/styles.css (ES modules, no build step)</text>
+
+  <!-- app.js -->
+  <g>
+    <rect x="96" y="192" width="300" height="150" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+    <text x="120" y="226" class="t box-title">js/app.js</text>
+    <text x="120" y="254" class="t box-text">Hash router · event delegation</text>
+    <text x="120" y="278" class="t box-text">Modals, toasts, form handling</text>
+    <text x="120" y="302" class="t box-text">Owns the single state object</text>
+  </g>
+  <!-- views -->
+  <g>
+    <rect x="452" y="192" width="300" height="150" rx="14" fill="#ffffff" stroke="#d7e3de" stroke-width="2"/>
+    <text x="476" y="226" class="t box-title">js/views/*.js</text>
+    <text x="476" y="254" class="t box-text">dashboard · residents · staff</text>
+    <text x="476" y="278" class="t box-text">roster · incidents · components</text>
+    <text x="476" y="302" class="t box-text">Pure: (state, ui) → HTML string</text>
+  </g>
+  <!-- store -->
+  <g>
+    <rect x="808" y="192" width="296" height="150" rx="14" fill="#ffffff" stroke="#d7e3de" stroke-width="2"/>
+    <text x="832" y="226" class="t box-title">js/store.js + seed.js</text>
+    <text x="832" y="254" class="t box-text">Load / save / reset · CRUD</text>
+    <text x="832" y="278" class="t box-text">Cascading deletes · JSON export</text>
+    <text x="832" y="302" class="t box-text">Fictional sample data on first run</text>
+  </g>
+  <!-- utils -->
+  <g>
+    <rect x="300" y="396" width="600" height="104" rx="14" fill="#115e59"/>
+    <text x="600" y="432" text-anchor="middle" class="t" font-size="19" font-weight="800" fill="#ffffff">js/utils.js — pure logic, no DOM</text>
+    <text x="600" y="460" text-anchor="middle" class="t" font-size="14.5" fill="#ccfbf1">Shift-overlap detection · dashboard stats · filtering · validation · dates</text>
+    <text x="600" y="484" text-anchor="middle" class="t" font-size="14.5" fill="#ccfbf1">Imported unchanged by the browser and by tests/utils.test.js (node --test)</text>
+  </g>
+
+  <!-- arrows -->
+  <path d="M396 267h48" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="420" y="256" text-anchor="middle" class="t label">renders</text>
+  <path d="M752 267h48" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="776" y="256" text-anchor="middle" class="t label">persists</text>
+  <path d="M246 342v42q0 12 14 12h60" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M602 342v46" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M956 342v42q0 12-14 12h-60" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- localStorage + tests -->
+  <g>
+    <rect x="60" y="562" width="520" height="56" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
+    <text x="84" y="597" class="t" font-size="16" font-weight="800" fill="#92400e">localStorage</text>
+    <text x="212" y="597" class="t box-text">key: aged-care-roster.v1 — data never leaves the browser</text>
+  </g>
+  <g>
+    <rect x="620" y="562" width="520" height="56" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="2"/>
+    <text x="644" y="597" class="t" font-size="16" font-weight="800" fill="#115e59">Node tests</text>
+    <text x="756" y="597" class="t box-text">tests/utils.test.js — conflict, stats &amp; filter logic</text>
+  </g>
+  <path d="M956 536v18q0 8-8 8H330" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+</svg>

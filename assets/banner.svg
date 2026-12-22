@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Aged Care Roster banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3b38"/>
+      <stop offset="0.55" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/>
+      <stop offset="1" stop-color="#ecfdf5" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <circle cx="1080" cy="-60" r="220" fill="#ffffff" opacity="0.08"/>
+  <circle cx="980" cy="390" r="180" fill="#ffffff" opacity="0.07"/>
+  <circle cx="60" cy="330" r="120" fill="#ffffff" opacity="0.06"/>
+
+  <!-- Brand mark -->
+  <g transform="translate(72,64)">
+    <rect width="64" height="64" rx="16" fill="#ffffff" opacity="0.16"/>
+    <rect width="64" height="64" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.45"/>
+    <path d="M32 14v36M18 27h28" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="72" y="196" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#ffffff">Aged Care Roster</text>
+  <text x="74" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#ccfbf1">Residents · Staff · Weekly rosters · Care notes · Incidents</text>
+  <text x="74" y="282" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e6fffb" opacity="0.9">A dependency-free vanilla JavaScript web app — fictional sample data, localStorage persistence</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="74" y="302" width="128" height="32" rx="16" fill="#ffffff" opacity="0.16"/>
+    <text x="138" y="323" text-anchor="middle" fill="#ffffff">Vanilla JS</text>
+    <rect x="214" y="302" width="128" height="32" rx="16" fill="#ffffff" opacity="0.16"/>
+    <text x="278" y="323" text-anchor="middle" fill="#ffffff">No build step</text>
+    <rect x="354" y="302" width="150" height="32" rx="16" fill="#ffffff" opacity="0.16"/>
+    <text x="429" y="323" text-anchor="middle" fill="#ffffff">Unit tested</text>
+  </g>
+
+  <!-- Mini dashboard card -->
+  <g transform="translate(792,52)">
+    <rect width="336" height="256" rx="18" fill="url(#card)"/>
+    <text x="24" y="42" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#115e59">Today at a glance</text>
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+      <rect x="24" y="60" width="136" height="72" rx="12" fill="#f0fdfa" stroke="#ccfbf1"/>
+      <text x="40" y="98" font-size="30" font-weight="800" fill="#0f766e">10</text>
+      <text x="40" y="120" font-size="13" fill="#6b7280">Residents</text>
+      <rect x="176" y="60" width="136" height="72" rx="12" fill="#f0fdfa" stroke="#ccfbf1"/>
+      <text x="192" y="98" font-size="30" font-weight="800" fill="#0f766e">5</text>
+      <text x="192" y="120" font-size="13" fill="#6b7280">Staff on today</text>
+      <rect x="24" y="146" width="136" height="72" rx="12" fill="#fffbeb" stroke="#fde68a"/>
+      <text x="40" y="184" font-size="30" font-weight="800" fill="#b45309">3</text>
+      <text x="40" y="206" font-size="13" fill="#6b7280">Open incidents</text>
+      <rect x="176" y="146" width="136" height="72" rx="12" fill="#f0fdfa" stroke="#ccfbf1"/>
+      <text x="192" y="184" font-size="30" font-weight="800" fill="#0f766e">28</text>
+      <text x="192" y="206" font-size="13" fill="#6b7280">Shifts this week</text>
+    </g>
+  </g>
+</svg>
