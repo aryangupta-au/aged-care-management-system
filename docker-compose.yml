@@ -1,0 +1,62 @@
+# Aged Care Management System — full local stack.
+#
+#   docker compose up --build
+#   App:  http://localhost:3000        API: http://localhost:3000/api/health
+#
+# Copy .env.example to .env to change ports/passwords. The defaults are
+# for local demo use only — never use them anywhere public, and never
+# load real resident or health information into this stack.
+#
+# Note: the API currently serves from its in-memory seeded store
+# (server/store.js). PostgreSQL is provisioned here with the schema and
+# fictional seed applied on first start, ready for the store layer to be
+# swapped to a database-backed implementation.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aged-care-management-system:latest
+    container_name: aged-care-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Reserved for the database-backed store; not read by the API yet.
+      DATABASE_URL: postgres://${POSTGRES_USER:-aged_care}:${POSTGRES_PASSWORD:-aged_care_demo_password}@postgres:5432/${POSTGRES_DB:-aged_care}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: aged-care-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aged_care}
+      POSTGRES_USER: ${POSTGRES_USER:-aged_care}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aged_care_demo_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Applied in filename order on first initialisation only.
+      - ./db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+
+volumes:
+  postgres-data:

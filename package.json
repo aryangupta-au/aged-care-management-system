@@ -1,1 +1,20 @@
-{"description":"Dependency-free aged care management web app: residents, staff, weekly rosters with overlap detection, care notes and incident log. Fictional sample data, localStorage persistence.","engines":{"node":">=18"},"name":"aged-care-roster","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"1.0.0"}
+{
+  "name": "aged-care-management-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aged care management system: residents, staff, weekly rosters with overlap detection, care notes and incident log. Vanilla JS demo app, TypeScript frontend modules, zero-dependency Node API and PostgreSQL schema. Fictional sample data only.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:static": "python3 -m http.server 8000",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

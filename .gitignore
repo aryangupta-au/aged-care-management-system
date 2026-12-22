@@ -1,5 +1,11 @@
-# Dependencies (this project has none, but keep the repo clean)
+# Dependencies (TypeScript is the only dev dependency)
 node_modules/
+
+# Build output
+dist/
+
+# Local environment (see .env.example)
+.env
 
 # OS / editor noise
 .DS_Store
